@@ -60,6 +60,7 @@ Route::prefix(config('app.route_prefix'))->group(function () {
         Route::get('/issues/current', [IssueController::class, 'current'])->name('issues.current');
         Route::get('/issues', [IssueController::class, 'archive'])->name('issues.archive');
         Route::get('/issues/{issue}', [IssueController::class, 'show'])->name('issues.show');
+        Route::get('/issues/{issue}/articles/{file}', [IssueController::class, 'article'])->name('issues.article');
 
         Route::get('/articles/{article}', [ArticleController::class, 'show'])->name('articles.show');
 

@@ -17,6 +17,11 @@ class IssueFile extends Model
         'author_ka',
         'author_en',
         'pages',
+        'abstract_ka',
+        'abstract_en',
+        'keywords_ka',
+        'keywords_en',
+        'doi',
         'file_path',
         'sort_order',
     ];
@@ -34,5 +39,28 @@ class IssueFile extends Model
     public function getAuthorAttribute(): ?string
     {
         return app()->getLocale() === 'ka' ? $this->author_ka : $this->author_en;
+    }
+
+    public function getAbstractAttribute(): ?string
+    {
+        return app()->getLocale() === 'ka' ? $this->abstract_ka : $this->abstract_en;
+    }
+
+    public function getKeywordsAttribute(): ?string
+    {
+        return app()->getLocale() === 'ka' ? $this->keywords_ka : $this->keywords_en;
+    }
+
+    /**
+     * The DOI as a link; a bare DOI such as "10.63172/971029" gets the
+     * https://doi.org/ resolver prepended.
+     */
+    public function getDoiUrlAttribute(): ?string
+    {
+        if (! $this->doi) {
+            return null;
+        }
+
+        return preg_match('#^https?://#i', $this->doi) ? $this->doi : 'https://doi.org/'.ltrim($this->doi, '/');
     }
 }

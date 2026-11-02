@@ -38,6 +38,38 @@
     </div>
 </div>
 
+<div class="grid grid-cols-2 gap-4">
+    <div>
+        <label for="keywords_ka" class="block text-sm text-brand-900/70 mb-1">{{ __('Keywords (Georgian)') }}</label>
+        <input id="keywords_ka" type="text" name="keywords_ka" value="{{ old('keywords_ka', $file?->keywords_ka) }}"
+               class="block w-full rounded-sm border-brand-900/20 focus:border-brand-500 focus:ring-brand-500">
+    </div>
+    <div>
+        <label for="keywords_en" class="block text-sm text-brand-900/70 mb-1">{{ __('Keywords (English)') }}</label>
+        <input id="keywords_en" type="text" name="keywords_en" value="{{ old('keywords_en', $file?->keywords_en) }}"
+               class="block w-full rounded-sm border-brand-900/20 focus:border-brand-500 focus:ring-brand-500">
+    </div>
+</div>
+
+<div>
+    <label for="doi" class="block text-sm text-brand-900/70 mb-1">DOI</label>
+    <input id="doi" type="text" name="doi" value="{{ old('doi', $file?->doi) }}" placeholder="https://doi.org/10.xxxxx/xxxxx"
+           class="block w-full rounded-sm border-brand-900/20 focus:border-brand-500 focus:ring-brand-500">
+</div>
+
+<div class="grid grid-cols-2 gap-4">
+    <div>
+        <label for="abstract_ka" class="block text-sm text-brand-900/70 mb-1">{{ __('Abstract (Georgian)') }}</label>
+        <textarea id="abstract_ka" name="abstract_ka" rows="8"
+                  class="block w-full rounded-sm border-brand-900/20 focus:border-brand-500 focus:ring-brand-500">{{ old('abstract_ka', $file?->abstract_ka) }}</textarea>
+    </div>
+    <div>
+        <label for="abstract_en" class="block text-sm text-brand-900/70 mb-1">{{ __('Abstract (English)') }}</label>
+        <textarea id="abstract_en" name="abstract_en" rows="8"
+                  class="block w-full rounded-sm border-brand-900/20 focus:border-brand-500 focus:ring-brand-500">{{ old('abstract_en', $file?->abstract_en) }}</textarea>
+    </div>
+</div>
+
 <div>
     <label for="file" class="block text-sm text-brand-900/70 mb-1">PDF</label>
     @if($file?->file_path)

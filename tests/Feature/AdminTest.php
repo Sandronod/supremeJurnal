@@ -170,6 +170,44 @@ class AdminTest extends TestCase
         $this->assertNull($file->fresh()->file_path);
     }
 
+    public function test_issue_file_has_its_own_article_page(): void
+    {
+        $user = User::factory()->create();
+        $issue = Issue::create(['year' => 2026, 'number' => '1(86)']);
+
+        $this->actingAs($user)->post(route('admin.issues.files.store', $issue), [
+            'label_ka' => 'ხელოვნური ინტელექტი',
+            'label_en' => 'Artificial Intelligence',
+            'author_ka' => 'გიორგი სვიანაძე',
+            'pages' => '5-27',
+            'keywords_ka' => 'AI, მართლმსაჯულება',
+            'doi' => '10.63172/971029',
+            'abstract_ka' => 'აბსტრაქტის ტექსტი',
+            'file' => UploadedFile::fake()->create('a.pdf', 100, 'application/pdf'),
+        ])->assertRedirect(route('admin.issues.files.index', $issue));
+
+        $file = $issue->files()->firstOrFail();
+
+        $this->get("/ka/issues/{$issue->id}")
+            ->assertSee(route('issues.article', [$issue, $file], false), false);
+
+        $this->get("/ka/issues/{$issue->id}/articles/{$file->id}")
+            ->assertOk()
+            ->assertSee('ხელოვნური ინტელექტი')
+            ->assertSee('2026, N 1(86)')
+            ->assertSee('გიორგი სვიანაძე')
+            ->assertSee('AI, მართლმსაჯულება')
+            ->assertSee('href="https://doi.org/10.63172/971029"', false)
+            ->assertSee('აბსტრაქტის ტექსტი')
+            ->assertSee($file->file_path);
+
+        $subheading = $issue->files()->create(['label_ka' => 'მეცნიერება', 'label_en' => 'Science']);
+        $this->get("/ka/issues/{$issue->id}/articles/{$subheading->id}")->assertNotFound();
+
+        $otherIssue = Issue::create(['year' => 2025, 'number' => '1']);
+        $this->get("/ka/issues/{$otherIssue->id}/articles/{$file->id}")->assertNotFound();
+    }
+
     public function test_issue_file_without_pdf_is_a_subheading(): void
     {
         $user = User::factory()->create();

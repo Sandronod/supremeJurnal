@@ -71,6 +71,11 @@ class IssueFileController extends Controller
             'author_ka' => ['nullable', 'string', 'max:255'],
             'author_en' => ['nullable', 'string', 'max:255'],
             'pages' => ['nullable', 'string', 'max:50'],
+            'abstract_ka' => ['nullable', 'string'],
+            'abstract_en' => ['nullable', 'string'],
+            'keywords_ka' => ['nullable', 'string', 'max:500'],
+            'keywords_en' => ['nullable', 'string', 'max:500'],
+            'doi' => ['nullable', 'string', 'max:255'],
             'file' => ['nullable', 'file', 'mimes:pdf', 'max:20480'],
             'sort_order' => ['nullable', 'integer'],
         ]);

@@ -55,10 +55,12 @@
                                 @endunless
                                 <tr class="align-top">
                                     <td class="py-3 pr-4">
-                                        @if($file->author)
-                                            <p class="italic text-brand-900/70">{{ $file->author }}</p>
-                                        @endif
-                                        <p class="text-brand-900">{{ $file->label }}</p>
+                                        <a href="{{ route('issues.article', [$issue, $file]) }}" class="group block">
+                                            @if($file->author)
+                                                <p class="italic text-brand-900/70">{{ $file->author }}</p>
+                                            @endif
+                                            <p class="text-brand-900 group-hover:text-brand-500 group-hover:underline">{{ $file->label }}</p>
+                                        </a>
                                     </td>
                                     <td class="py-3 pr-4 whitespace-nowrap text-brand-900/70">{{ $file->pages }}</td>
                                     <td class="py-3">
