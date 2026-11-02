@@ -59,7 +59,7 @@
                                             @if($file->author)
                                                 <p class="italic text-brand-900/70">{{ $file->author }}</p>
                                             @endif
-                                            <p class="text-brand-900 group-hover:text-brand-500 group-hover:underline">{{ $file->label }}</p>
+                                            <p class="text-brand-600 underline decoration-brand-600/30 underline-offset-2 group-hover:decoration-brand-600">{{ $file->label }}</p>
                                         </a>
                                     </td>
                                     <td class="py-3 pr-4 whitespace-nowrap text-brand-900/70">{{ $file->pages }}</td>
