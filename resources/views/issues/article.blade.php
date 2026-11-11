@@ -5,7 +5,7 @@
 @section('content')
     <article class="bg-white rounded-sm shadow-sm p-6 md:p-10">
         <p class="text-sm text-brand-600 mb-2">
-            <a href="{{ route('issues.show', $issue) }}" class="hover:underline">&larr; {{ $issue->title }}</a>
+            <a href="{{ route('issues.show', $issue) }}" class="hover:underline">&larr; {{ __('Back') }}</a>
         </p>
         <h1 class="text-2xl md:text-3xl text-brand-purple mb-8">{{ $file->label }}</h1>
 

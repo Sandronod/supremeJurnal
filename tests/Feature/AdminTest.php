@@ -199,7 +199,12 @@ class AdminTest extends TestCase
             ->assertSee('AI, მართლმსაჯულება')
             ->assertSee('href="https://doi.org/10.63172/971029"', false)
             ->assertSee('აბსტრაქტის ტექსტი')
+            ->assertSee('&larr; უკან', false)
             ->assertSee($file->file_path);
+
+        $this->get("/en/issues/{$issue->id}/articles/{$file->id}")
+            ->assertOk()
+            ->assertSee('&larr; Back', false);
 
         $subheading = $issue->files()->create(['label_ka' => 'მეცნიერება', 'label_en' => 'Science']);
         $this->get("/ka/issues/{$issue->id}/articles/{$subheading->id}")->assertNotFound();
