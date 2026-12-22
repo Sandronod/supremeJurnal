@@ -33,6 +33,17 @@
                     @endif
                 </div>
                 <div class="flex items-center gap-3 text-sm shrink-0">
+                    <div class="flex items-center gap-1">
+                        @foreach(['up' => '&uarr;', 'down' => '&darr;'] as $direction => $arrow)
+                            <form method="POST" action="{{ route('admin.issues.files.move', [$issue, $file]) }}">
+                                @csrf
+                                <input type="hidden" name="direction" value="{{ $direction }}">
+                                <button type="submit" @disabled($direction === 'up' ? $loop->parent->first : $loop->parent->last)
+                                        title="{{ $direction === 'up' ? __('Move up') : __('Move down') }}"
+                                        class="w-7 h-7 rounded-sm border border-brand-900/20 text-brand-900/70 hover:bg-brand-900/5 disabled:opacity-30 disabled:cursor-default">{!! $arrow !!}</button>
+                            </form>
+                        @endforeach
+                    </div>
                     @if($file->file_path)
                         <a href="{{ asset('storage/'.$file->file_path) }}" target="_blank" class="text-brand-600 hover:underline">{{ __('Download PDF') }}</a>
                     @endif

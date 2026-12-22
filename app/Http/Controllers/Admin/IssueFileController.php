@@ -7,6 +7,7 @@ use App\Models\Issue;
 use App\Models\IssueFile;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class IssueFileController extends Controller
@@ -61,6 +62,34 @@ class IssueFileController extends Controller
         $file->delete();
 
         return redirect()->route('admin.issues.files.index', $issue)->with('status', 'issue-file-deleted');
+    }
+
+    /**
+     * Move an entry one place up or down in the contents list. The whole
+     * list is renumbered 1..n, so duplicate sort_order values left by
+     * manual entry never block a move.
+     */
+    public function move(Request $request, Issue $issue, IssueFile $file): RedirectResponse
+    {
+        abort_unless($file->issue_id === $issue->id, 404);
+
+        $direction = $request->validate(['direction' => ['required', 'in:up,down']])['direction'];
+
+        $ids = $issue->files()->pluck('id')->all();
+        $index = array_search($file->id, $ids, true);
+        $target = $direction === 'up' ? $index - 1 : $index + 1;
+
+        if ($target >= 0 && $target < count($ids)) {
+            [$ids[$index], $ids[$target]] = [$ids[$target], $ids[$index]];
+        }
+
+        DB::transaction(function () use ($ids) {
+            foreach ($ids as $position => $id) {
+                IssueFile::whereKey($id)->update(['sort_order' => $position + 1]);
+            }
+        });
+
+        return redirect()->route('admin.issues.files.index', $issue);
     }
 
     private function validateFile(Request $request): array

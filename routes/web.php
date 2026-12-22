@@ -102,6 +102,7 @@ Route::prefix(config('app.route_prefix'))->group(function () {
         Route::get('/issues/{issue}/files/{file}/edit', [AdminIssueFileController::class, 'edit'])->name('issues.files.edit');
         Route::put('/issues/{issue}/files/{file}', [AdminIssueFileController::class, 'update'])->name('issues.files.update');
         Route::delete('/issues/{issue}/files/{file}', [AdminIssueFileController::class, 'destroy'])->name('issues.files.destroy');
+        Route::post('/issues/{issue}/files/{file}/move', [AdminIssueFileController::class, 'move'])->name('issues.files.move');
         Route::resource('issues', AdminIssueController::class)->except(['show']);
 
         Route::resource('articles', AdminArticleController::class)->except(['show']);

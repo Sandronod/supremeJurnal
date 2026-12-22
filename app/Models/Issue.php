@@ -36,7 +36,7 @@ class Issue extends Model
 
     public function files(): HasMany
     {
-        return $this->hasMany(IssueFile::class)->orderBy('sort_order');
+        return $this->hasMany(IssueFile::class)->orderBy('sort_order')->orderBy('id');
     }
 
     public function getLabelAttribute(): string
